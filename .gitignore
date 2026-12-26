@@ -35,4 +35,6 @@ coverage/
 
 # Local development
 *.local
-backend
+
+package.json
+package-lock.json
