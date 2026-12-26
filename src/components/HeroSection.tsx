@@ -1,26 +1,50 @@
 import Orbit from "./Orbit"
 import './HeroSection.css'
+import './control.css'
 import telegram from "../assets/telegram.svg"
 import github from "../assets/github.svg"
 import linkedin from "../assets/linkedin.svg"
 import google from "../assets/google.svg"
 import Icon from "./Icon"
 import Stack from "./Stack"
+import { useEffect, useRef, useState } from "react"
 function HeroSection() {
+    const bioRef = useRef<HTMLDivElement>(null);
+    const [isBioVisible, setIsBioVisible] = useState(false);
+
+    useEffect(()=>{
+        console.log("see")
+    },[isBioVisible])
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsBioVisible(entry.isIntersecting);
+            },
+            {
+                threshold: 0.3,
+            }
+        );
+
+        if (bioRef.current) {
+            observer.observe(bioRef.current);
+        }
+
+        return () => observer.disconnect();
+    }, []);
     return (
         <div className="hero-section">
             <Orbit />
 
-
-            <div className="bio">
-                <h1>Hi! I'm Nigger a begginer.</h1>
-                <p>
-                    I have no experince on real product and I'm a loser.
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia ullam dolore iure minima fuga dicta, neque consectetur! Fuga ad culpa praesentium quisquam animi enim! Recusandae maiores accusantium ut odio officiis.
+            <img src="/UFO.gif" className={`ufo ${isBioVisible ? "action" : ""}`} loading="lazy" />
+            <div className="bio" ref={bioRef}>
+                <h1>سلام!من علی هستم</h1>
+                <p dir="rtl">
+                    من یک توسعه‌دهنده وب هستم که به طراحی و ساخت وب‌سایت‌های مدرن، کاربردی و خلاقانه علاقه دارم. در مسیر یادگیری و پیشرفت در دنیای برنامه‌نویسی، روی فناوری‌هایی مانند React، TypeScript، JavaScript Node.js و CSS تمرکز دارم.
+                    علاقه‌مند به یادگیری مداوم، حل چالش‌های فنی و تبدیل ایده‌ها به تجربه‌های دیجیتال جذاب هستم. هدف من ساخت پروژه‌هایی با کیفیت، توسعه مهارت‌هایم و رشد حرفه‌ای در دنیای توسعه وب است.
                 </p>
 
 
-                <h1>Reach me on</h1>
+                <h1>ارتباط با من</h1>
                 <div className="social-media">
                     {/* <FontAwesomeIcon className="icon" icon={faGoogle} /> */}
                     <Icon iconClassName="google-icon" iconAlt="gmail_account" iconName={google} />
@@ -30,7 +54,7 @@ function HeroSection() {
                 </div>
 
             </div>
-        <Stack/>
+            <Stack />
 
         </div >
     )

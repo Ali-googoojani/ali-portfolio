@@ -6,7 +6,7 @@ function Orbit() {
 
             </div>
             <div className='orbit-outer orbit-none'>
-                <div className='circle circle-outer-1'><img src="/javascript.png" alt="" /></div>
+                <div className='circle circle-outer-1'><img src="/js.png" alt="" /></div>
                 <div className='circle circle-outer-2'><img src="/react.png" alt="" /></div>
 
             </div>
@@ -15,7 +15,7 @@ function Orbit() {
             </div>
             <div className='orbit-inner orbit-none'>
                 <div className='circle circle-inner-1'><img src="/html5.png" alt="" /></div>
-                <div className='circle circle-inner-2'><img src="/css.png" alt="" /></div>
+                <div className='circle circle-inner-2'><img src="/css3.png" alt="" /></div>
 
             </div>
             <div className='planet'>

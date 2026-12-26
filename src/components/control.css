@@ -1,0 +1,17 @@
+.ufo {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    animation: move_ufo 6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes move_ufo {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(100vw - 100%));
+    }
+}

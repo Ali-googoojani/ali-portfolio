@@ -1,17 +1,19 @@
-import ProjectCard from './ProjectCard'
-import './ProjectsGrid.css'
-function ProjectsGrid() {
-    return (
-        <div className="project-grid">
-            <h1>Projects</h1>
 
-            <div className="grid">
-                <ProjectCard imagePath='/logo.png' title='Project #1'/>
-                <ProjectCard imagePath='/logo.png' title='Project #2'/>
-                <ProjectCard imagePath='/logo.png' title='Project #3'/>
-            </div>
-        </div>
+import "./ProjectsGrid.css";
+import Grid from "./Grid";
+
+function ProjectsGrid() {
+
+
+
+
+    return (
+        <section className="project-grid">
+            <h1>پروژه های من</h1>
+            <Grid />
+
+        </section>
     )
 }
 
-export default ProjectsGrid
+export default ProjectsGrid;

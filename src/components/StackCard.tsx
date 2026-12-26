@@ -34,7 +34,7 @@ function StackCard({
                         className={`progress progress-${percentage}`}
                         style={{
                             backgroundColor: progessColor,
-                            boxShadow: `0px 0px 7px ${shadowColor}`
+                            boxShadow: `0px -2px 8px ${shadowColor}`
                         }}
                     ></div>
                 </div>
