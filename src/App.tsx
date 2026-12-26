@@ -1,17 +1,18 @@
+import { BrowserRouter, Routes, Route } from 'react-router';
+import Home from './Home';
 import './App.css'
-import HeroSection from './components/HeroSection';
-import ProjectsGrid from './components/ProjectsGrid';
+import ProjectPage from './ProjectPage';
 
 function App() {
-    return (
+  return (
 
-      <>
-      <HeroSection />
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Home/>} />
+        <Route path='/project/:id' element={<ProjectPage/>}/>
+      </Routes>
+    </BrowserRouter>
 
-      <ProjectsGrid/>
-      </>
-    
-  
   );
 }
 
